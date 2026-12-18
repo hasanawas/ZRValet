@@ -1,18 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ZR Valet Services (Pvt) Ltd | Premium Valet Parking in Colombo</title>
   <meta name="description" content="ZR Valet Services (Pvt) Ltd provides professional valet parking for five-star hotels, hospitals, malls, weddings, corporate and VVIP events across Colombo.">
   <meta property="og:title" content="ZR Valet Services (Pvt) Ltd">
-  <meta property="og:description" content="Arrive in style. Leave with ease. Premium valet parking in the heart of Colombo.">
-  <meta property="og:image" content="assets/img/team.jpg">
-  <meta name="theme-color" content="#05070d">
+  <meta property="og:description" content="Trusted at Colombo's finest addresses. Premium valet parking since 2022.">
+  <meta property="og:image" content="assets/img/clients/taj-samudra.jpg">
+  <meta name="theme-color" content="#0a1222">
   <link rel="icon" href="assets/img/favicon.png">
+  <script>
+    /* Set the theme before paint to avoid a flash */
+    (function () {
+      try {
+        var t = localStorage.getItem('zr-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/clients/taj-samudra.jpg">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
@@ -21,7 +32,8 @@
 <header class="site-header" id="top">
   <div class="container header-inner">
     <a class="brand" href="#top" aria-label="ZR Valet Services home">
-      <img src="assets/img/logo-mark.png" alt="ZR Valet Services" width="299" height="170">
+      <img class="logo-light" src="assets/img/logo-mark.png" alt="ZR Valet Services" width="299" height="170">
+      <img class="logo-dark" src="assets/img/logo-mark-dark.png" alt="" aria-hidden="true" width="299" height="170">
     </a>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <a href="#about">About</a>
@@ -29,45 +41,57 @@
       <a href="#team">Our Team</a>
       <a href="#clients">Clients</a>
       <a href="#leadership">Leadership</a>
-      <a href="#contact" class="btn btn-solid btn-sm">Contact</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Light / dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a href="#contact" class="btn btn-gold btn-sm header-cta">Book a valet team</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <svg class="hero-arcs" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
-      <path class="arc arc-1" d="M-100 600 Q720 80 1540 600"/>
-      <path class="arc arc-2" d="M-200 600 Q720 180 1640 600"/>
-      <path class="arc arc-3" d="M-300 600 Q720 280 1740 600"/>
-    </svg>
+  <!-- HERO: venue slideshow -->
+  <section class="hero" aria-label="Introduction">
+    <div class="slides" aria-hidden="true">
+      <img class="on" src="assets/img/clients/taj-samudra.jpg" alt="" data-name="Hotel Taj Samudra">
+      <img src="assets/img/clients/itc-ratnadipa.jpg" alt="" data-name="ITC Ratnadipa" loading="lazy">
+      <img src="assets/img/clients/courtyard-marriott.jpg" alt="" data-name="Courtyard by Marriott" loading="lazy">
+      <img src="assets/img/clients/cinnamon-life.jpg" alt="" data-name="Cinnamon Life" loading="lazy">
+      <img src="assets/img/clients/monarch-imperial.jpg" alt="" data-name="Monarch Imperial" loading="lazy">
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
     <div class="container hero-inner">
-      <p class="eyebrow hero-anim" style="--d:.1s">Colombo &nbsp;·&nbsp; Since 2022</p>
-      <h1 class="hero-anim" style="--d:.25s">Arrive in <em>style.</em><br>Leave with ease.</h1>
-      <p class="hero-lead hero-anim" style="--d:.45s">Premium valet parking for Colombo's leading hotels, hospitals, weddings, corporate functions and VVIP events.</p>
+      <p class="eyebrow hero-anim" style="--d:.1s">Premium valet parking &nbsp;·&nbsp; Colombo</p>
+      <h1 class="hero-anim" style="--d:.25s">Trusted at Colombo's <em>finest</em> addresses</h1>
+      <p class="hero-lead hero-anim" style="--d:.45s">From five-star hotels to hospitals, malls, weddings and VVIP events, our trained valet teams deliver a seamless arrival for every guest.</p>
       <div class="hero-actions hero-anim" style="--d:.6s">
-        <a href="#contact" class="btn btn-solid">Book a valet team</a>
-        <a href="#clients" class="btn btn-ghost">Our clients</a>
+        <a href="#contact" class="btn btn-gold">Book a valet team</a>
+        <a href="#clients" class="btn btn-line">See our venues</a>
       </div>
     </div>
-    <a href="#about" class="scroll-cue" aria-label="Scroll to content"><span></span></a>
+    <div class="hero-foot">
+      <div class="container hero-foot-inner">
+        <p class="now">Now serving &nbsp;·&nbsp; <span id="now-name">Hotel Taj Samudra</span></p>
+        <div class="dots" role="tablist" aria-label="Choose slide"></div>
+      </div>
+    </div>
   </section>
 
-  <!-- PILLARS -->
-  <section class="pillars-wrap">
-    <div class="container">
-      <ul class="pillars">
-        <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l2-5.5A2 2 0 0 1 6.9 8h10.2a2 2 0 0 1 1.9 1.5L21 15v3h-2.5M3 15v3h2.5M3 15h18M8.5 18h7"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg><span>Valet Parking</span></li>
-        <li class="reveal" style="--d:.08s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Trusted Service</span></li>
-        <li class="reveal" style="--d:.16s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg><span>Secure Handling</span></li>
-        <li class="reveal" style="--d:.24s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><span>Convenience, Delivered</span></li>
-      </ul>
+  <!-- STATS -->
+  <section class="stats-band" aria-label="Key facts">
+    <div class="container stats">
+      <div class="stat reveal"><b data-count="15" data-suffix="+">15+</b><span>Venues served</span></div>
+      <div class="stat reveal" style="--d:.08s"><b data-count="21">21</b><span>Years of founder experience</span></div>
+      <div class="stat reveal" style="--d:.16s"><b data-count="4">4</b><span>Years as a company</span></div>
+      <div class="stat reveal" style="--d:.24s"><b>5&#9733;</b><span>Hotel service standards</span></div>
     </div>
   </section>
 
@@ -78,63 +102,62 @@
         <p class="eyebrow">Who we are</p>
         <h2>Valet parking for every kind of occasion</h2>
         <p>ZR Valet Services (Pvt) Ltd and its sister company HD Valet Hub (Pvt) Ltd provide valet parking for weddings, special events, private parties, restaurants, 5-star and 7-star hotels, hospitals, VVIP events and residential buildings.</p>
-        <p>In four years as a company we have served many of Colombo's leading star-class hotels and VIP and VVIP events, building a reputation for reliability, professionalism and premium service, handling high guest volumes and luxury vehicles with care and efficiency.</p>
+        <p>In four years as a company we have proudly served many of Colombo's leading star-class hotels and VIP and VVIP events, building a strong reputation for reliability, professionalism and premium service, handling high guest volumes and luxury vehicles with care and efficiency.</p>
+        <p>Our experience with top hotels gives us a deep understanding of five-star standards, guest expectations and smooth parking operations.</p>
       </div>
-      <div class="stats reveal" style="--d:.15s">
-        <div class="stat"><b data-count="15" data-suffix="+">15+</b><span>Venues served</span></div>
-        <div class="stat"><b data-count="21">21</b><span>Years of founder experience</span></div>
-        <div class="stat"><b data-count="4">4</b><span>Years as a company</span></div>
-        <div class="stat"><b>2022</b><span>Established</span></div>
+      <div class="companies">
+        <article class="company reveal" style="--d:.1s">
+          <h3>ZR Valet Services (Pvt) Ltd</h3>
+          <dl><dt>Established</dt><dd>5 May 2022</dd><dt>Registration</dt><dd>PV 00274311</dd><dt>Address</dt><dd>No. 151/4, Galle Road, Colombo 03</dd></dl>
+        </article>
+        <article class="company reveal" style="--d:.2s">
+          <h3>HD Valet Hub (Pvt) Ltd</h3>
+          <p class="tagline">Sister company</p>
+          <dl><dt>Established</dt><dd>24 January 2026</dd><dt>Registration</dt><dd>PV 00353659</dd><dt>Address</dt><dd>No. 151/4, Galle Road, Colombo 03</dd></dl>
+        </article>
       </div>
-    </div>
-    <div class="container companies">
-      <article class="company reveal">
-        <h3>ZR Valet Services (Pvt) Ltd</h3>
-        <dl><dt>Established</dt><dd>5 May 2022</dd><dt>Registration</dt><dd>PV 00274311</dd><dt>Address</dt><dd>No. 151/4, Galle Road, Colombo 03</dd></dl>
-      </article>
-      <article class="company reveal" style="--d:.1s">
-        <h3>HD Valet Hub (Pvt) Ltd <small>Sister company</small></h3>
-        <dl><dt>Established</dt><dd>24 January 2026</dd><dt>Registration</dt><dd>PV 00353659</dd><dt>Address</dt><dd>No. 151/4, Galle Road, Colombo 03</dd></dl>
-      </article>
     </div>
   </section>
 
   <!-- SERVICES -->
   <section class="section section-alt" id="services">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="section-head center reveal">
         <p class="eyebrow">What we do</p>
-        <h2>A safe, smooth and premium experience for your guests</h2>
+        <h2>A safe, smooth and premium experience</h2>
         <p>From guest welcome and vehicle parking to traffic management and secure key handling, we take care of your guests' first and last impression, so you can focus on your business.</p>
       </div>
       <div class="service-grid">
-        <article class="service reveal"><span class="num">01</span><h3>Hotels &amp; Resorts</h3><p>A five-star guest arrival and departure experience.</p></article>
-        <article class="service reveal" style="--d:.06s"><span class="num">02</span><h3>Restaurants, Cafés &amp; Bars</h3><p>Hassle-free parking for your customers.</p></article>
-        <article class="service reveal" style="--d:.12s"><span class="num">03</span><h3>Corporate Offices</h3><p>Professional parking for staff, clients and visitors.</p></article>
-        <article class="service reveal" style="--d:.18s"><span class="num">04</span><h3>Malls &amp; Commercial Buildings</h3><p>Smooth traffic flow and organised parking.</p></article>
-        <article class="service reveal"><span class="num">05</span><h3>Hospitals &amp; Clinics</h3><p>Safe, convenient parking for patients and visitors.</p></article>
-        <article class="service reveal" style="--d:.06s"><span class="num">06</span><h3>Weddings &amp; Private Events</h3><p>Elegant valet service for your special day.</p></article>
-        <article class="service reveal" style="--d:.12s"><span class="num">07</span><h3>Conferences &amp; Exhibitions</h3><p>Efficient handling of large guest volumes.</p></article>
-        <article class="service reveal" style="--d:.18s"><span class="num">08</span><h3>Apartments &amp; Residences</h3><p>Secure, managed resident and visitor parking.</p></article>
+        <article class="service reveal"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg></span><h3>Hotels &amp; Resorts</h3><p>A five-star guest arrival and departure experience.</p></article>
+        <article class="service reveal" style="--d:.06s"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3v8a3 3 0 0 0 6 0V3M9 3v18M17 3c-2 2-2 6 0 8v10"/></svg></span><h3>Restaurants, Cafés &amp; Bars</h3><p>Hassle-free parking for your customers.</p></article>
+        <article class="service reveal" style="--d:.12s"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></svg></span><h3>Corporate Offices</h3><p>Professional parking for staff, clients and visitors.</p></article>
+        <article class="service reveal" style="--d:.18s"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1 13H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Malls &amp; Commercial Buildings</h3><p>Smooth traffic flow and organised parking.</p></article>
+        <article class="service reveal"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg></span><h3>Hospitals &amp; Clinics</h3><p>Safe, convenient parking for patients and visitors.</p></article>
+        <article class="service reveal" style="--d:.06s"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg></span><h3>Weddings &amp; Private Events</h3><p>Elegant valet service for your special day.</p></article>
+        <article class="service reveal" style="--d:.12s"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg></span><h3>Conferences &amp; Exhibitions</h3><p>Efficient handling of large guest volumes.</p></article>
+        <article class="service reveal" style="--d:.18s"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v11h14V10"/><path d="M10 21v-5h4v5"/></svg></span><h3>Apartments &amp; Residences</h3><p>Secure, managed resident and visitor parking.</p></article>
       </div>
-      <p class="quote reveal">"No matter the location or occasion, we provide a tailored valet solution with safety, speed and five-star service."</p>
     </div>
   </section>
 
-  <!-- TEAM -->
+  <!-- TEAM: photos shown in full -->
   <section class="section" id="team">
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">Our people</p>
         <h2>The team behind every arrival</h2>
-        <p>A young, energetic and well-trained valet staff with hands-on experience in Colombo's five-star hotels. Well disciplined, well groomed, courteous and committed to a premium experience for every guest, from arrival to departure.</p>
+        <p>A young, energetic and well-trained valet staff with hands-on experience in Colombo's five-star hotels: well disciplined, well groomed, courteous and committed to a premium experience for every guest, from arrival to departure.</p>
       </div>
-      <div class="photo-grid">
-        <figure class="pcard pcard-wide reveal"><img src="assets/img/team.jpg" alt="ZR valet parking team with supervisors and drivers" loading="lazy"><figcaption><h3>Supervisors &amp; drivers</h3><p>Our valet parking teams</p></figcaption></figure>
-        <figure class="pcard reveal" style="--d:.08s"><img src="assets/img/welcome-2.jpg" alt="Valet attendant opening a car door for a guest" loading="lazy"><figcaption><h3>Guest welcome</h3><p>Opening doors, every time</p></figcaption></figure>
-        <figure class="pcard reveal"><img src="assets/img/staff-duty-2.jpg" alt="Valet staff in formal attire at a hotel lobby" loading="lazy"><figcaption><h3>On duty</h3><p>Formal hotel service</p></figcaption></figure>
-        <figure class="pcard reveal" style="--d:.08s"><img src="assets/img/drivers.jpg" alt="ZR valet parking drivers" loading="lazy"><figcaption><h3>Valet drivers</h3><p>Trained for luxury vehicles</p></figcaption></figure>
-        <figure class="pcard reveal" style="--d:.16s"><img src="assets/img/staff-duty-1.jpg" alt="Valet staff on duty" loading="lazy"><figcaption><h3>Event teams</h3><p>Ready for large guest volumes</p></figcaption></figure>
+      <figure class="photo photo-feature reveal">
+        <img src="assets/img/team.jpg" alt="ZR valet parking team with supervisors and drivers" width="1600" height="712" loading="lazy">
+        <figcaption>Valet parking teams with supervisors and drivers</figcaption>
+      </figure>
+      <div class="masonry">
+        <figure class="photo reveal"><img src="assets/img/staff-duty-2.jpg" alt="Valet staff in formal attire at a hotel lobby" width="1598" height="1198" loading="lazy"><figcaption>Staff on duty, formal hotel service</figcaption></figure>
+        <figure class="photo reveal" style="--d:.08s"><img src="assets/img/drivers.jpg" alt="ZR valet parking drivers" width="1556" height="1504" loading="lazy"><figcaption>Our valet parking drivers</figcaption></figure>
+        <figure class="photo reveal" style="--d:.16s"><img src="assets/img/staff-duty-1.jpg" alt="Valet staff team on duty" width="1598" height="1198" loading="lazy"><figcaption>Event team on duty</figcaption></figure>
+        <figure class="photo reveal"><img src="assets/img/welcome-2.jpg" alt="Valet attendant opening a car door for a guest" width="1600" height="1143" loading="lazy"><figcaption>Welcoming guests at arrival</figcaption></figure>
+        <figure class="photo reveal" style="--d:.08s"><img src="assets/img/welcome-1.jpg" alt="Valet attendant helping a guest out of a car" width="742" height="794" loading="lazy"><figcaption>Offering the service</figcaption></figure>
       </div>
     </div>
   </section>
@@ -145,7 +168,7 @@
       <div class="reveal">
         <p class="eyebrow">Staff training</p>
         <h2>Great service begins with proper training</h2>
-        <p>Every valet completes comprehensive training before deployment: luxury vehicle handling, safe driving, guest etiquette, communication and emergency procedures.</p>
+        <p>Every valet completes comprehensive training before deployment, covering luxury vehicle handling, safe driving, guest etiquette, communication and emergency procedures.</p>
         <ul class="checks">
           <li>Five-star hospitality standards</li>
           <li>Personal grooming &amp; uniform discipline</li>
@@ -154,13 +177,13 @@
         </ul>
       </div>
       <div class="stack">
-        <figure class="pcard reveal"><img src="assets/img/training-1.jpg" alt="Staff attending a training session" loading="lazy"></figure>
-        <figure class="pcard reveal" style="--d:.1s"><img src="assets/img/training-2.jpg" alt="Special staff training programme" loading="lazy"><figcaption><h3>Special training programme</h3></figcaption></figure>
+        <figure class="photo reveal"><img src="assets/img/training-1.jpg" alt="Staff attending a training session" width="1598" height="1198" loading="lazy"></figure>
+        <figure class="photo reveal" style="--d:.1s"><img src="assets/img/training-2.jpg" alt="Special staff training programme" width="1598" height="1198" loading="lazy"><figcaption>A special staff training programme</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <!-- QUALITY -->
+  <!-- QUALITY & UNIFORM -->
   <section class="section" id="quality">
     <div class="container quality-grid">
       <div class="quality reveal">
@@ -174,51 +197,50 @@
         <h3>Smart, identifiable and on-brand</h3>
         <p>Our team wears a specially designed company uniform. If you prefer, our staff will gladly wear a uniform that matches your hotel, company or event theme.</p>
         <div class="duo">
-          <figure class="pcard"><img src="assets/img/uniform.jpg" alt="Staff in the ZR company uniform" loading="lazy"><figcaption><p>Company uniform</p></figcaption></figure>
-          <figure class="pcard"><img src="assets/img/client-uniform.jpg" alt="Staff wearing a uniform provided by a client" loading="lazy"><figcaption><p>Client's uniform</p></figcaption></figure>
+          <figure class="photo"><img src="assets/img/uniform.jpg" alt="Staff in the ZR company uniform" width="1600" height="1075" loading="lazy"><figcaption>Company uniform</figcaption></figure>
+          <figure class="photo"><img src="assets/img/client-uniform.jpg" alt="Staff wearing a uniform provided by a client" width="1275" height="1280" loading="lazy"><figcaption>Client-provided uniform</figcaption></figure>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CLIENTS -->
-  <section class="section clients" id="clients">
+  <!-- CLIENTS mosaic -->
+  <section class="section section-alt" id="clients">
     <div class="container">
-      <div class="clients-head reveal">
-        <div>
-          <p class="eyebrow">Present clients</p>
-          <h2>Trusted by Colombo's leading names</h2>
-        </div>
-        <div class="carousel-nav">
-          <button class="cbtn" data-dir="-1" aria-label="Previous clients"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button class="cbtn" data-dir="1" aria-label="Next clients"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
+      <div class="section-head center reveal">
+        <p class="eyebrow">Present clients</p>
+        <h2>Fifteen venues. One standard of service.</h2>
+        <p>Hotels, hospitals, malls and private events across Colombo trust ZR Valet with their guests' first and last impression.</p>
+      </div>
+      <div class="filters reveal" role="group" aria-label="Filter clients">
+        <button type="button" class="on" data-filter="all">All</button>
+        <button type="button" data-filter="Hotel">Hotels</button>
+        <button type="button" data-filter="Hospital">Hospitals</button>
+        <button type="button" data-filter="Mall">Malls</button>
+        <button type="button" data-filter="Events">Events</button>
+      </div>
+      <div class="mosaic">
+        <article class="tile big" data-type="Hotel"><img src="assets/img/clients/cinnamon-grand.jpg" alt="Cinnamon Grand, Colombo" loading="lazy"><div class="t"><h3>Cinnamon Grand</h3><p>Hotel · Since January 2022</p></div></article>
+        <article class="tile" data-type="Hotel"><img src="assets/img/clients/cinnamon-lakeside.jpg" alt="Cinnamon Lakeside, Colombo" loading="lazy"><div class="t"><h3>Cinnamon Lakeside</h3><p>Hotel · Since February 2022</p></div></article>
+        <article class="tile" data-type="Hotel"><img src="assets/img/clients/courtyard-marriott.jpg" alt="Courtyard by Marriott, Colombo" loading="lazy"><div class="t"><h3>Courtyard by Marriott</h3><p>Hotel · Since April 2023</p></div></article>
+        <article class="tile" data-type="Hospital"><img src="assets/img/clients/durdans.jpg" alt="Durdans Hospital, Colombo" loading="lazy"><div class="t"><h3>Durdans Hospital</h3><p>Hospital · Since June 2023</p></div></article>
+        <article class="tile" data-type="Hotel"><img src="assets/img/clients/taj-samudra.jpg" alt="Hotel Taj Samudra, Colombo" loading="lazy"><div class="t"><h3>Hotel Taj Samudra</h3><p>Hotel · Since February 2024</p></div></article>
+        <article class="tile tall" data-type="Mall"><img src="assets/img/clients/colombo-city-centre.jpg" alt="Colombo City Centre" loading="lazy"><div class="t"><h3>Colombo City Centre</h3><p>Mall · Since April 2024</p></div></article>
+        <article class="tile wide" data-type="Hotel"><img src="assets/img/clients/cinnamon-life.jpg" alt="Cinnamon Life Integrated Resort, Colombo" loading="lazy"><div class="t"><h3>Cinnamon Life Integrated Resort</h3><p>Resort · Since May 2024</p></div></article>
+        <article class="tile" data-type="Hotel"><img src="assets/img/clients/hilton.jpg" alt="Hilton Hotel, Colombo" loading="lazy"><div class="t"><h3>Hilton Hotel</h3><p>Hotel · Since December 2024</p></div></article>
+        <article class="tile" data-type="Hotel"><img src="assets/img/clients/sheraton.jpg" alt="Sheraton, Colombo" loading="lazy"><div class="t"><h3>Sheraton</h3><p>Hotel · Since April 2025</p></div></article>
+        <article class="tile" data-type="Hotel"><img src="assets/img/clients/city-of-dreams.jpg" alt="City of Dreams, Colombo" loading="lazy"><div class="t"><h3>City of Dreams</h3><p>Resort · Since July 2025</p></div></article>
+        <article class="tile" data-type="Hospital"><img src="assets/img/clients/hemas.jpg" alt="Hemas Hospital, Thalawathugoda" loading="lazy"><div class="t"><h3>Hemas Hospital</h3><p>Hospital · Thalawathugoda · Since July 2025</p></div></article>
+        <article class="tile" data-type="Mall"><img src="assets/img/clients/one-galle-face.jpg" alt="One Galle Face Mall, Colombo" loading="lazy"><div class="t"><h3>One Galle Face Mall</h3><p>Mall · Since December 2026 (temporary)</p></div></article>
+        <article class="tile" data-type="Hotel"><img src="assets/img/clients/itc-ratnadipa.jpg" alt="ITC Ratnadipa, Colombo" loading="lazy"><div class="t"><h3>ITC Ratnadipa</h3><p>Hotel · Since December 2026</p></div></article>
+        <article class="tile" data-type="Events"><img src="assets/img/clients/colombo-swimming-club.jpg" alt="Colombo Swimming Club" loading="lazy"><div class="t"><h3>Colombo Swimming Club</h3><p>Special events</p></div></article>
+        <article class="tile" data-type="Events"><img src="assets/img/clients/monarch-imperial.jpg" alt="Monarch Imperial, Thalawathugoda" loading="lazy"><div class="t"><h3>Monarch Imperial</h3><p>Special events · Thalawathugoda</p></div></article>
       </div>
     </div>
-    <div class="carousel reveal" tabindex="0" aria-label="Client list, scroll sideways">
-      <ul class="track">
-        <li class="client"><span class="tag">Hotel</span><span class="mono">CG</span><h3>Cinnamon Grand</h3><p>Colombo</p><span class="since">Since January 2022</span></li>
-        <li class="client"><span class="tag">Hotel</span><span class="mono">CL</span><h3>Cinnamon Lakeside</h3><p>Colombo</p><span class="since">Since February 2022</span></li>
-        <li class="client"><span class="tag">Hotel</span><span class="mono">CM</span><h3>Courtyard by Marriott</h3><p>Colombo</p><span class="since">Since April 2023</span></li>
-        <li class="client"><span class="tag">Hospital</span><span class="mono">DH</span><h3>Durdans Hospital</h3><p>Colombo</p><span class="since">Since June 2023</span></li>
-        <li class="client"><span class="tag">Hotel</span><span class="mono">TS</span><h3>Hotel Taj Samudra</h3><p>Colombo</p><span class="since">Since February 2024</span></li>
-        <li class="client"><span class="tag">Mall</span><span class="mono">CCC</span><h3>Colombo City Centre</h3><p>Colombo</p><span class="since">Since April 2024</span></li>
-        <li class="client"><span class="tag">Resort</span><span class="mono">CLR</span><h3>Cinnamon Life Integrated Resort</h3><p>Colombo</p><span class="since">Since May 2024</span></li>
-        <li class="client"><span class="tag">Hotel</span><span class="mono">H</span><h3>Hilton Hotel</h3><p>Colombo</p><span class="since">Since December 2024</span></li>
-        <li class="client"><span class="tag">Hotel</span><span class="mono">S</span><h3>Sheraton</h3><p>Colombo</p><span class="since">Since April 2025</span></li>
-        <li class="client"><span class="tag">Resort</span><span class="mono">CoD</span><h3>City of Dreams</h3><p>Colombo</p><span class="since">Since July 2025</span></li>
-        <li class="client"><span class="tag">Hospital</span><span class="mono">HH</span><h3>Hemas Hospital</h3><p>Thalawathugoda</p><span class="since">Since July 2025</span></li>
-        <li class="client"><span class="tag">Mall</span><span class="mono">OGF</span><h3>One Galle Face Mall</h3><p>Colombo</p><span class="since">Since December 2026 · temporary</span></li>
-        <li class="client"><span class="tag">Hotel</span><span class="mono">ITC</span><h3>ITC Ratnadipa</h3><p>Colombo</p><span class="since">Since December 2026</span></li>
-        <li class="client"><span class="tag">Events</span><span class="mono">CSC</span><h3>Colombo Swimming Club</h3><p>Colombo</p><span class="since">Special events</span></li>
-        <li class="client"><span class="tag">Events</span><span class="mono">MI</span><h3>Monarch Imperial</h3><p>Thalawathugoda</p><span class="since">Special events</span></li>
-      </ul>
-    </div>
-    <div class="container"><div class="progress" aria-hidden="true"><span></span></div></div>
   </section>
 
   <!-- LEADERSHIP -->
-  <section class="section section-alt" id="leadership">
+  <section class="section" id="leadership">
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">Leadership</p>
@@ -227,7 +249,7 @@
       </div>
       <div class="founders">
         <article class="founder reveal">
-          <img src="assets/img/founder-zackey.jpg" alt="Mr. Mohamed Azvi Zackey" loading="lazy" width="140" height="140">
+          <img src="assets/img/founder-zackey.jpg" alt="Mr. Mohamed Azvi Zackey" loading="lazy" width="150" height="150">
           <div>
             <h3>Mohamed Azvi Zackey</h3>
             <p class="role">Co-Founder &amp; Co-Director</p>
@@ -236,7 +258,7 @@
           </div>
         </article>
         <article class="founder reveal" style="--d:.12s">
-          <img src="assets/img/founder-rukmal.jpg" alt="Mr. Rukmal Gayanshaka" loading="lazy" width="140" height="140">
+          <img src="assets/img/founder-rukmal.jpg" alt="Mr. Rukmal Gayanshaka" loading="lazy" width="150" height="150">
           <div>
             <h3>Rukmal Gayanshaka</h3>
             <p class="role">Co-Founder &amp; Co-Director</p>
@@ -249,13 +271,14 @@
   </section>
 
   <!-- CONTACT -->
-  <section class="section contact" id="contact">
+  <section class="contact" id="contact">
+    <div class="contact-bg" aria-hidden="true"><img src="assets/img/clients/courtyard-marriott.jpg" alt="" loading="lazy"></div>
     <div class="container contact-grid">
       <div class="reveal">
         <p class="eyebrow">Get in touch</p>
         <h2>Ready to be your trusted valet partner</h2>
         <p>Your guests' comfort and your peace of mind are our priority. Tell us about your venue or event and we'll put together a valet solution that fits.</p>
-        <a class="btn btn-solid" href="mailto:mohamedazvizackey@gmail.com?subject=Valet%20service%20enquiry">Email us</a>
+        <a class="btn btn-gold" href="mailto:mohamedazvizackey@gmail.com?subject=Valet%20service%20enquiry">Email us</a>
       </div>
       <div class="contact-card reveal" style="--d:.12s">
         <div class="contact-row">
