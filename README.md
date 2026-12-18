@@ -3,8 +3,8 @@
 Static one-page website for ZR Valet Services (Pvt) Ltd, Colombo. Content and colour theme come from the company presentation.
 
 - `index.html` — the page
-- `assets/css/styles.css` — theme (navy, gold, ivory)
-- `assets/js/main.js` — mobile menu
+- `assets/css/styles.css` — "Midnight Luxe" theme (near-black navy, champagne gold)
+- `assets/js/main.js` — menu, scroll animations, clients carousel
 - `assets/img/` — photos taken from the presentation
 
-Hosted with GitHub Pages from the `main` branch root. No build step: edit the files and push.
+Deployed to GitHub Pages by the workflow in `.github/workflows/pages.yml` on every push. No build step.
