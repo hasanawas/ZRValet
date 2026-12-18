@@ -2,9 +2,7 @@
 
 Static one-page website for ZR Valet Services (Pvt) Ltd, Colombo. Content and colour theme come from the company presentation.
 
-- `index.html` — the page
-- `assets/css/styles.css` — "Cinematic Showcase" theme with light and dark modes
-- `assets/js/main.js` — menu, theme switch, hero slideshow, scroll animations, client filters
-- `assets/img/` — photos taken from the presentation (`clients/` holds the venue photos)
+- `index.html` — the whole page ("The Valet Ticket" design: black, gold, royal maroon and ivory, light and dark modes, logo intro), with inline CSS and JS
+- `assets/img/` — logo files, plus photos from the presentation kept for later use (not shown on the page)
 
 Deployed to GitHub Pages by the workflow in `.github/workflows/pages.yml` on every push. No build step.
