@@ -98,3 +98,15 @@ img.ld { opacity: 0; }
 img.lin { animation: zrImgIn .8s var(--ease) both; }
 @keyframes zrImgIn { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { img.ld { opacity: 1; } img.lin { animation: none; } }
+
+/* Founder phone numbers */
+.founder .ph { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; margin: 0 0 .4rem; }
+.founder .ph span { color: var(--gold); }
+.founder .wa, .cB .strip .wa { font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; color: var(--accent); text-decoration: none; }
+.cB .strip .wa { color: var(--gold-2); border-bottom: 0; font-family: Montserrat, sans-serif; line-height: 2.4; }
+.founder .tel { color: var(--ink); font-family: var(--serif); font-size: 1.2rem; font-weight: 500; text-decoration: none; letter-spacing: .02em; }
+.founder .tel:hover { color: var(--accent); }
+.cB .strip b a[href^="tel"] { border-bottom: 0; }
+.cB .strip b a[href^="mailto"] { font-family: var(--sans, Montserrat, sans-serif); font-size: .8rem; letter-spacing: .02em; }
+.founder .tel, .cB .strip a[href^="tel"] { font-variant-numeric: lining-nums; }
+.cB .strip b a[href^="tel"] { font-size: 1.3rem !important; font-family: var(--serif); }
