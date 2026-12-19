@@ -26,18 +26,17 @@
   <link rel="preload" as="image" href="assets/img/clients/taj-samudra.jpg">
   <link rel="stylesheet" href="assets/css/styles.css">
   <style>
-#intro{position:fixed;inset:0;z-index:1000;background:var(--intro-bg,radial-gradient(ellipse at center,#14203a 0%,#070c17 70%));display:grid;place-items:center;transition:opacity 1.3s cubic-bezier(.65,0,.35,1),visibility 0s 1.3s}
+#intro{position:fixed;inset:0;z-index:1000;background:radial-gradient(ellipse at center,#14203a 0%,#070c17 70%);display:grid;place-items:center;transition:opacity .6s cubic-bezier(.65,0,.35,1),visibility 0s .6s}
 #intro.done{opacity:0;visibility:hidden}
-#intro .wrap{display:flex;flex-direction:column;align-items:center;gap:1.5rem;transition:transform 1.3s cubic-bezier(.65,0,.35,1),filter 1.3s cubic-bezier(.65,0,.35,1)}
-#intro.done .wrap{transform:scale(1.06);filter:blur(6px)}
-#intro .lg{position:relative;width:min(260px,60vw);opacity:0;transform:scale(.96);filter:blur(14px);animation:introLogo 1.8s cubic-bezier(.22,1,.36,1) .15s forwards}
-#intro .lg img{display:block;width:100%}
-#intro .lg i{position:absolute;inset:0;-webkit-mask:url(assets/img/logo-mark.png) center/100% 100% no-repeat;mask:url(assets/img/logo-mark.png) center/100% 100% no-repeat;overflow:hidden}
-#intro .lg i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,236,190,.85) 50%,transparent 65%);transform:translateX(-120%);animation:introSheen 1.6s cubic-bezier(.45,0,.2,1) 1.25s forwards}
-#intro .rule{width:min(280px,70vw);height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);animation:introRule 1.4s cubic-bezier(.22,1,.36,1) .9s forwards}
-#intro .tag{font-family:var(--sans);font-size:.66rem;letter-spacing:.6em;color:var(--gold-2);opacity:0;animation:introTag 1.4s cubic-bezier(.22,1,.36,1) 1.3s forwards}
-@keyframes introLogo{to{opacity:1;transform:none;filter:blur(0)}}@keyframes introSheen{to{transform:translateX(120%)}}@keyframes introRule{to{transform:scaleX(1)}}@keyframes introTag{to{opacity:1;letter-spacing:.42em}}
+#intro .lg{opacity:0;animation:iIn .5s cubic-bezier(.22,1,.36,1) .05s forwards}
+#intro .lg .sh{position:absolute;inset:0;width:100%;height:100%;filter:sepia(1) saturate(2.6) brightness(1.35) hue-rotate(-8deg);-webkit-mask-image:linear-gradient(105deg,transparent 40%,#000 50%,transparent 60%);mask-image:linear-gradient(105deg,transparent 40%,#000 50%,transparent 60%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0;animation:iShine .7s cubic-bezier(.45,0,.25,1) .5s forwards}
+@keyframes iShine{to{-webkit-mask-position:0 0;mask-position:0 0}}
+#intro .rule{animation:iRule .5s cubic-bezier(.22,1,.36,1) .3s forwards}
+#intro .wrap{display:flex;flex-direction:column;align-items:center;gap:1.2rem}
+#intro .lg{position:relative;width:min(240px,58vw)}#intro .lg img{display:block;width:100%}
+#intro .rule{width:min(240px,60vw);height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0)}
 body.intro-on{overflow:hidden}body.intro-on .hero-anim{animation-play-state:paused}
+@keyframes iIn{from{opacity:0;transform:scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}@keyframes iRule{to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){#intro{display:none}}
 .badges{display:grid;grid-template-columns:repeat(7,1fr);gap:1.2rem;align-items:start;padding-top:28px}
 .bdg{position:relative;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:22px 12px 0;text-align:center;transition:transform .5s var(--ease)}
@@ -53,7 +52,7 @@ body.intro-on{overflow:hidden}body.intro-on .hero-anim{animation-play-state:paus
 </style>
 </head>
 <body class="intro-on">
-<div id="intro" aria-hidden="true"><div class="wrap"><div class="lg"><img src="assets/img/logo-mark.png" alt=""><i></i></div><span class="rule"></span><span class="tag">PARKING · CARE · CONVENIENCE</span></div></div>
+<div id="intro" aria-hidden="true"><div class="wrap"><div class="lg"><img src="assets/img/logo-mark.png" alt=""><img class="sh" src="assets/img/logo-mark.png" alt=""></div><span class="rule"></span></div></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header" id="top">
@@ -318,7 +317,7 @@ body.intro-on{overflow:hidden}body.intro-on .hero-anim{animation-play-state:paus
 </footer>
 
 <script src="assets/js/main.js"></script>
-<script>(function(){var i=document.getElementById('intro');function end(){if(i.classList.contains('done'))return;i.classList.add('done');setTimeout(function(){document.body.classList.remove('intro-on')},350)}if(matchMedia('(prefers-reduced-motion: reduce)').matches){end()}else{setTimeout(end,3200);i.addEventListener('click',end)}})();</script>
+<script>(function(){var i=document.getElementById('intro');function end(){if(i.classList.contains('done'))return;i.classList.add('done');setTimeout(function(){document.body.classList.remove('intro-on')},150)}if(matchMedia('(prefers-reduced-motion: reduce)').matches){end()}else{setTimeout(end,1300);i.addEventListener('click',end)}})();</script>
 <script>document.querySelectorAll('a[href="#top"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});</script>
 </body>
 </html>
