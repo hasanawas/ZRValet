@@ -82,3 +82,9 @@ main > .section .eyebrow.num::before { counter-increment: sec; content: counter(
   .cue, .progress { display: none; }
   .site-header.tuck { transform: none; }
 }
+
+/* Hero headline: Premium Valet Parking + tagline (option A3) */
+.hero h1.pv { font-size: clamp(3rem, 8vw, 6.8rem); margin: .15em 0 .15em; }
+.hero .sub { font-family: "Cormorant Garamond", serif; font-weight: 500; color: #f4efe4; font-size: clamp(1.8rem, 3.6vw, 2.9rem); line-height: 1.15; margin: 0 0 1.6rem; text-shadow: 0 2px 18px rgba(0, 0, 0, .55); }
+.hero .sub em { color: var(--gold-2); }
+.hero .sub::before { content: ""; display: block; width: 90px; height: 1px; background: var(--gold-2); margin: 0 auto 1.1rem; }
