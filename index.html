@@ -37,6 +37,10 @@
 #intro .rule{width:min(240px,60vw);height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0)}
 body.intro-on{overflow:hidden}body.intro-on .hero-anim{animation-play-state:paused}
 @keyframes iIn{from{opacity:0;transform:scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}@keyframes iRule{to{transform:scaleX(1)}}
+#intro{background:#070c17}
+#intro .fx{position:absolute;inset:-40px;background:#070c17 center/cover no-repeat;filter:blur(18px) saturate(.7) brightness(.35);transform:scale(1.05)}
+#intro .fx2{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,12,23,.55),rgba(7,12,23,.35) 50%,rgba(7,12,23,.75))}
+#intro .wrap{position:relative;z-index:2}
 @media(prefers-reduced-motion:reduce){#intro{display:none}}
 .badges{display:grid;grid-template-columns:repeat(7,1fr);gap:1.2rem;align-items:start;padding-top:28px}
 .bdg{position:relative;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:22px 12px 0;text-align:center;transition:transform .5s var(--ease)}
@@ -52,7 +56,7 @@ body.intro-on{overflow:hidden}body.intro-on .hero-anim{animation-play-state:paus
 </style>
 </head>
 <body class="intro-on">
-<div id="intro" aria-hidden="true"><div class="wrap"><div class="lg"><img src="assets/img/logo-mark.png" alt=""><img class="sh" src="assets/img/logo-mark.png" alt=""></div><span class="rule"></span></div></div>
+<div id="intro" aria-hidden="true"><div class="fx"></div><div class="fx2"></div><div class="wrap"><div class="lg"><img src="assets/img/logo-mark.png" alt=""><img class="sh" src="assets/img/logo-mark.png" alt=""></div><span class="rule"></span></div></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header" id="top">
@@ -93,6 +97,10 @@ body.intro-on{overflow:hidden}body.intro-on .hero-anim{animation-play-state:paus
       <img src="assets/img/clients/cinnamon-life.jpg" alt="" data-name="Cinnamon Life" loading="lazy">
       <img src="assets/img/clients/monarch-imperial.jpg" alt="" data-name="Monarch Imperial" loading="lazy">
     </div>
+    <script>(function(){var w=document.querySelector('.slides');if(!w)return;var im=[].slice.call(w.querySelectorAll('img'));if(!im.length)return;
+var last=-1;try{last=+localStorage.getItem('zr-hero')}catch(e){}var k=Math.floor(Math.random()*im.length);if(im.length>1&&k===last)k=(k+1)%im.length;try{localStorage.setItem('zr-hero',k)}catch(e){}
+var pick=im[k];im.forEach(function(x){x.classList.remove('on');x.loading='lazy'});pick.loading='eager';pick.classList.add('on');w.insertBefore(pick,w.firstChild);
+document.addEventListener('DOMContentLoaded',function(){var n=document.getElementById('now-name');if(n)n.textContent=pick.dataset.name});var fx=document.querySelector('#intro .fx');if(fx)fx.style.backgroundImage='url('+pick.getAttribute('src')+')';})();</script>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="container hero-inner">
       <p class="eyebrow hero-anim" style="--d:.1s">Premium valet parking &nbsp;·&nbsp; Colombo</p>
