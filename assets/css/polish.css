@@ -45,7 +45,7 @@ main > .section .eyebrow.num::before { counter-increment: sec; content: counter(
 .js .unveil.in img { clip-path: inset(0 0 0 0); transform: none; }
 
 /* ---------- Hero: scroll cue + gentle parallax ---------- */
-.hero .slides { will-change: transform; }
+.hero .slides { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
 .hero-inner { will-change: opacity, transform; }
 .cue { position: absolute; left: 50%; bottom: 5.2rem; z-index: 3; width: 1px; height: 56px; background: rgba(255, 255, 255, .18); overflow: hidden; transform: translateX(-50%); }
 .cue::after { content: ""; position: absolute; left: 0; top: -40%; width: 100%; height: 40%; background: var(--gold-2); animation: cue 2.2s cubic-bezier(.65, 0, .35, 1) infinite; }
