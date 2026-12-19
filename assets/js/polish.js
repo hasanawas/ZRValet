@@ -57,3 +57,19 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
   frame();
 })();
+
+/* Photos fade in softly once they have loaded */
+(function () {
+  var imgs = document.querySelectorAll('main img:not(.slides img), .bdg img');
+  Array.prototype.forEach.call(imgs, function (img) {
+    if (img.complete && img.naturalWidth) return;
+    img.classList.add('ld');
+    function done() { img.classList.add('lin'); img.classList.remove('ld'); }
+    img.addEventListener('load', done, { once: true });
+    img.addEventListener('error', done, { once: true });
+  });
+  /* Warm the next hero slide once the page is idle */
+  var first = document.querySelector('.slides img.on');
+  var after = first && first.nextElementSibling;
+  if (after) setTimeout(function () { after.loading = 'eager'; }, 1500);
+})();

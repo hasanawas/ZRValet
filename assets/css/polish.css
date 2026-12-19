@@ -91,3 +91,10 @@ main > .section .eyebrow.num::before { counter-increment: sec; content: counter(
 
 /* Venue labels: allow a third line on the narrowest phones */
 @media (max-width: 360px) { .tile p { max-height: 5em; letter-spacing: .05em; } }
+
+/* ---------- Smooth photo loading ---------- */
+.photo, .tile, .bdg .fr, .founder figure { background-color: var(--bg-alt); }
+img.ld { opacity: 0; }
+img.lin { animation: zrImgIn .8s var(--ease) both; }
+@keyframes zrImgIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { img.ld { opacity: 1; } img.lin { animation: none; } }

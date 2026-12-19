@@ -46,7 +46,11 @@
   var dotsWrap = document.querySelector('.dots');
   var nowName = document.getElementById('now-name');
   var current = 0, slideTimer = null;
+  function warm(img) { if (img && img.loading === 'lazy') img.loading = 'eager'; }
   function show(i) {
+    var next = slides[(i + slides.length) % slides.length];
+    warm(next);
+    if (!next.complete) { next.addEventListener('load', function () { show(i); }, { once: true }); return; }
     slides[current].classList.remove('on');
     dotsWrap.children[current].classList.remove('on');
     dotsWrap.children[current].setAttribute('aria-selected', 'false');
@@ -56,6 +60,7 @@
     img.classList.add('on');
     dotsWrap.children[current].classList.add('on');
     dotsWrap.children[current].setAttribute('aria-selected', 'true');
+    warm(slides[(current + 1) % slides.length]);
     nowName.style.opacity = 0;
     setTimeout(function () { nowName.textContent = img.dataset.name; nowName.style.opacity = 1; }, 300);
   }
