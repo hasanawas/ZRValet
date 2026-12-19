@@ -39,6 +39,17 @@
 @keyframes introLogo{to{opacity:1;transform:none;filter:blur(0)}}@keyframes introSheen{to{transform:translateX(120%)}}@keyframes introRule{to{transform:scaleX(1)}}@keyframes introTag{to{opacity:1;letter-spacing:.42em}}
 body.intro-on{overflow:hidden}body.intro-on .hero-anim{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){#intro{display:none}}
+.badges{display:grid;grid-template-columns:repeat(7,1fr);gap:1.2rem;align-items:start;padding-top:28px}
+.bdg{position:relative;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:22px 12px 0;text-align:center;transition:transform .5s var(--ease)}
+.bdg:hover{transform:translateY(-6px) rotate(-.6deg)}
+.bdg::before{content:"";position:absolute;top:-28px;left:50%;width:2px;height:28px;background:linear-gradient(var(--gold),rgba(207,167,94,.2));transform:translateX(-50%)}
+.bdg::after{content:"";position:absolute;top:8px;left:50%;width:34px;height:6px;border-radius:3px;background:var(--bg-alt);border:1px solid var(--line);transform:translateX(-50%)}
+.bdg .fr{aspect-ratio:1;background:var(--bg-alt);position:relative;border-radius:6px;overflow:hidden}.bdg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.bdg .nm{font-family:var(--serif);font-size:1.1rem;color:var(--ink);font-weight:600;margin:.7rem 0 .1rem;line-height:1.2}
+.bdg .rl{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.bdg .st{margin:.8rem -12px 0;padding:.55rem;background:var(--navy);border-radius:0 0 11px 11px;font-size:.56rem;letter-spacing:.26em;color:var(--gold-2)}
+.bdg.wide{grid-column:span 2}.bdg.wide .fr{aspect-ratio:auto;height:auto}.bdg.wide .fr img{position:static;width:100%;height:auto}
+@media(max-width:1000px){.badges{grid-template-columns:repeat(4,1fr)}}@media(max-width:620px){.badges{grid-template-columns:1fr 1fr;row-gap:2.6rem}}
 </style>
 </head>
 <body class="intro-on">
@@ -158,23 +169,11 @@ body.intro-on{overflow:hidden}body.intro-on .hero-anim{animation-play-state:paus
 
   <!-- TEAM: photos shown in full -->
   <section class="section" id="team">
-    <div class="container">
-      <div class="section-head reveal">
+    <div class="container"><div class="section-head reveal">
         <p class="eyebrow">Our people</p>
         <h2>The team behind every arrival</h2>
         <p>A young, energetic and well-trained valet staff with hands-on experience in Colombo's five-star hotels: well disciplined, well groomed, courteous and committed to a premium experience for every guest, from arrival to departure.</p>
-      </div>
-      <figure class="photo photo-feature reveal">
-        <img src="assets/img/team.jpg" alt="ZR valet parking team with supervisors and drivers" width="1600" height="712" loading="lazy">
-        <figcaption>Valet parking teams with supervisors and drivers</figcaption>
-      </figure>
-      <div class="masonry">
-        <figure class="photo reveal"><img src="assets/img/staff-duty-2.jpg" alt="Valet staff in formal attire at a hotel lobby" width="1598" height="1198" loading="lazy"><figcaption>Staff on duty, formal hotel service</figcaption></figure>
-        <figure class="photo reveal" style="--d:.08s"><img src="assets/img/drivers.jpg" alt="ZR valet parking drivers" width="1556" height="1504" loading="lazy"><figcaption>Our valet parking drivers</figcaption></figure>
-        <figure class="photo reveal" style="--d:.16s"><img src="assets/img/staff-duty-1.jpg" alt="Valet staff team on duty" width="1598" height="1198" loading="lazy"><figcaption>Event team on duty</figcaption></figure>
-        <figure class="photo reveal"><img src="assets/img/welcome-2.jpg" alt="Valet attendant opening a car door for a guest" width="1600" height="1143" loading="lazy"><figcaption>Welcoming guests at arrival</figcaption></figure>
-        <figure class="photo reveal" style="--d:.08s"><img src="assets/img/welcome-1.jpg" alt="Valet attendant helping a guest out of a car" width="742" height="794" loading="lazy"><figcaption>Offering the service</figcaption></figure>
-      </div>
+      </div><div class="badges"><figure class="bdg wide reveal"><div class="fr"><img src="assets/img/team.jpg" alt="ZR valet team"></div><div class="nm">The ZR Valet Team</div><div class="rl">Supervisors and drivers</div><div class="st">ZR VALET · TEAM PASS</div></figure><figure class="bdg reveal" style="--d:0.06s"><div class="fr"><img src="assets/img/staff-duty-2.jpg" alt="Formal hotel service"></div><div class="nm">Hotel service team</div><div class="rl">On duty</div><div class="st">ZR VALET · STAFF</div></figure><figure class="bdg reveal" style="--d:0.12s"><div class="fr"><img src="assets/img/drivers.jpg" alt="Our valet drivers"></div><div class="nm">Valet drivers</div><div class="rl">On duty</div><div class="st">ZR VALET · STAFF</div></figure><figure class="bdg reveal" style="--d:0.18s"><div class="fr"><img src="assets/img/staff-duty-1.jpg" alt="Event team on duty"></div><div class="nm">Event team</div><div class="rl">On duty</div><div class="st">ZR VALET · STAFF</div></figure><figure class="bdg reveal" style="--d:0.24s"><div class="fr"><img src="assets/img/welcome-2.jpg" alt="Welcoming guests"></div><div class="nm">Guest welcome</div><div class="rl">On duty</div><div class="st">ZR VALET · STAFF</div></figure><figure class="bdg reveal" style="--d:0.30s"><div class="fr"><img src="assets/img/welcome-1.jpg" alt="Offering the service"></div><div class="nm">Door service</div><div class="rl">On duty</div><div class="st">ZR VALET · STAFF</div></figure></div>
     </div>
   </section>
 
@@ -320,5 +319,6 @@ body.intro-on{overflow:hidden}body.intro-on .hero-anim{animation-play-state:paus
 
 <script src="assets/js/main.js"></script>
 <script>(function(){var i=document.getElementById('intro');function end(){if(i.classList.contains('done'))return;i.classList.add('done');setTimeout(function(){document.body.classList.remove('intro-on')},350)}if(matchMedia('(prefers-reduced-motion: reduce)').matches){end()}else{setTimeout(end,3200);i.addEventListener('click',end)}})();</script>
+<script>document.querySelectorAll('a[href="#top"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});</script>
 </body>
 </html>
