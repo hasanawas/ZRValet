@@ -53,6 +53,21 @@ body.intro-on{overflow:hidden}body.intro-on .hero-anim{animation-play-state:paus
 .bdg .st{margin:.8rem -12px 0;padding:.55rem;background:var(--navy);border-radius:0 0 11px 11px;font-size:.56rem;letter-spacing:.26em;color:var(--gold-2)}
 .bdg.wide{grid-column:span 2}.bdg.wide .fr{aspect-ratio:auto;height:auto}.bdg.wide .fr img{position:static;width:100%;height:auto}
 @media(max-width:1000px){.badges{grid-template-columns:repeat(4,1fr)}}@media(max-width:620px){.badges{grid-template-columns:1fr 1fr;row-gap:2.6rem}}
+
+.cB{position:relative;overflow:hidden;background:var(--navy);color:#d4d9e3;padding:clamp(6rem,11vw,9rem) 0 0;text-align:center}
+.cB .bg{position:absolute;inset:0}.cB .bg img{width:100%;height:100%;object-fit:cover;opacity:.28}.cB::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,18,34,.92),rgba(10,18,34,.8) 50%,#0a1222)}
+.cB .in{position:relative;z-index:2}.cB .eyebrow{color:var(--gold-2)}.cB h2{color:#fff;font-size:clamp(2.4rem,5.4vw,4.4rem);max-width:16ch;margin:0 auto .5em}
+.cB .lead{max-width:36rem;margin:0 auto 2.4rem;color:#c3c9d6}.cB .acts{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+.cB .strip{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(4rem,8vw,6rem);border-top:1px solid rgba(207,167,94,.3)}
+.cB .strip div{padding:2.2rem 1.5rem;text-align:center}.cB .strip div+div{border-left:1px solid rgba(207,167,94,.3)}
+.cB .strip span{display:block;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2);margin-bottom:.7rem}
+.cB .strip b{font-family:var(--serif);font-weight:500;font-size:1.25rem;color:#fff;display:block;line-height:1.35}.cB .strip a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(207,167,94,.6);overflow-wrap:anywhere}
+.fB{background:#0a1222;border-top:1px solid rgba(207,167,94,.3);padding:2.6rem 0;text-align:center;color:#8f97a8;font-size:.78rem}
+.fB img{height:46px;width:auto;margin:0 auto 1.2rem;display:block}.fB nav{display:flex;justify-content:center;gap:1.8rem;flex-wrap:wrap;margin-bottom:1.4rem}.fB nav a{color:#c3c9d6;text-decoration:none;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase}.fB nav a:hover{color:var(--gold-2)}
+.fB .totop{margin:1.4rem auto 0}
+.totop{width:44px;height:44px;border:1px solid rgba(207,167,94,.6);border-radius:50%;display:grid;place-items:center;color:var(--gold-2);transition:background .3s,color .3s}.totop:hover{background:var(--gold);color:var(--navy)}
+.totop svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:860px){.cB .strip{grid-template-columns:1fr}.cB .strip div+div{border-left:0;border-top:1px solid rgba(207,167,94,.3)}}
 </style>
 </head>
 <body class="intro-on">
@@ -293,36 +308,15 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
   </section>
 
   <!-- CONTACT -->
-  <section class="contact" id="contact">
-    <div class="contact-bg" aria-hidden="true"><img src="assets/img/clients/courtyard-marriott.jpg" alt="" loading="lazy"></div>
-    <div class="container contact-grid">
-      <div class="reveal">
-        <p class="eyebrow">Get in touch</p>
-        <h2>Ready to be your trusted valet partner</h2>
-        <p>Your guests' comfort and your peace of mind are our priority. Tell us about your venue or event and we'll put together a valet solution that fits.</p>
-        <a class="btn btn-gold" href="mailto:mohamedazvizackey@gmail.com?subject=Valet%20service%20enquiry">Email us</a>
-      </div>
-      <div class="contact-card reveal" style="--d:.12s">
-        <div class="contact-row">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          <div><h3>Office</h3><p>No. 151/4, Galle Road, Colombo 03, Sri Lanka</p><a href="https://www.google.com/maps/search/?api=1&amp;query=151%2F4+Galle+Road+Colombo+03" target="_blank" rel="noopener">Open in Google Maps</a></div>
-        </div>
-        <div class="contact-row">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-          <div><h3>Email</h3><p><a href="mailto:mohamedazvizackey@gmail.com">mohamedazvizackey@gmail.com</a></p><p><a href="mailto:rukmalgayashanka@gmail.com">rukmalgayashanka@gmail.com</a></p></div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <section class="cB" id="contact"><div class="bg" aria-hidden="true"><img src="assets/img/clients/courtyard-marriott.jpg" alt="" loading="lazy"></div><div class="container in">
+<p class="eyebrow reveal">Get in touch</p><h2 class="reveal">Ready to be your trusted valet partner</h2><p class="lead reveal">Tell us about your venue or event and we'll put together a valet solution that fits.</p>
+<div class="acts reveal"><a class="btn btn-gold" href="mailto:mohamedazvizackey@gmail.com?subject=Valet%20service%20enquiry">Email us</a><a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=151%2F4+Galle+Road+Colombo+03" target="_blank" rel="noopener">Open in Google Maps</a></div>
+<div class="strip reveal"><div><span>Office</span><b>No. 151/4, Galle Road<br>Colombo 03, Sri Lanka</b></div><div><span>Mohamed Azvi Zackey</span><b><a href="mailto:mohamedazvizackey@gmail.com">mohamedazvizackey@gmail.com</a></b></div><div><span>Rukmal Gayanshaka</span><b><a href="mailto:rukmalgayashanka@gmail.com">rukmalgayashanka@gmail.com</a></b></div></div>
+</div></section>
 </main>
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <img src="assets/img/logo-mark.png" alt="ZR Valet Services" width="120" height="68" loading="lazy">
-    <p>&copy; <span id="year">2026</span> ZR Valet Services (Pvt) Ltd &nbsp;·&nbsp; Sister company: HD Valet Hub (Pvt) Ltd</p>
-    <a href="#top">Back to top ↑</a>
-  </div>
-</footer>
+<footer class="fB"><div class="container"><img src="assets/img/logo-mark.png" alt="ZR Valet Services" width="299" height="170" loading="lazy"><nav aria-label="Footer"><a href="#about">About</a><a href="#services">Services</a><a href="#team">Our Team</a><a href="#clients">Clients</a><a href="#leadership">Leadership</a></nav>
+<p style="margin:0">&copy; <span id="year">2026</span> ZR Valet Services (Pvt) Ltd · Sister company: HD Valet Hub (Pvt) Ltd</p><a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></div></footer>
 
 <script src="assets/js/main.js"></script>
 <script>(function(){var i=document.getElementById('intro');function end(){if(i.classList.contains('done'))return;i.classList.add('done');setTimeout(function(){document.body.classList.remove('intro-on')},150)}if(matchMedia('(prefers-reduced-motion: reduce)').matches){end()}else{setTimeout(end,1000);i.addEventListener('click',end)}})();</script>
