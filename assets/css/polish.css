@@ -58,7 +58,7 @@ main > .section .eyebrow.num::before { counter-increment: sec; content: counter(
 .btn:hover::before { left: 130%; }
 
 /* ---------- Cards: hairline frame draws on hover ---------- */
-.founder, .company, .quality, .bdg { position: relative; }
+.founder, .company, .bdg { position: relative; }
 .founder::after, .company::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--gold); clip-path: inset(0 100% 100% 0); transition: clip-path .9s var(--ease); pointer-events: none; }
 .founder:hover::after, .company:hover::after { clip-path: inset(0 0 0 0); }
 
@@ -88,3 +88,6 @@ main > .section .eyebrow.num::before { counter-increment: sec; content: counter(
 .hero .sub { font-family: "Cormorant Garamond", serif; font-weight: 500; color: #f4efe4; font-size: clamp(1.8rem, 3.6vw, 2.9rem); line-height: 1.15; margin: 0 0 1.6rem; text-shadow: 0 2px 18px rgba(0, 0, 0, .55); }
 .hero .sub em { color: var(--gold-2); }
 .hero .sub::before { content: ""; display: block; width: 90px; height: 1px; background: var(--gold-2); margin: 0 auto 1.1rem; }
+
+/* Venue labels: allow a third line on the narrowest phones */
+@media (max-width: 360px) { .tile p { max-height: 5em; letter-spacing: .05em; } }
