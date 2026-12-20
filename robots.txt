@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hasanawas.github.io/ZRValet/sitemap.xml
